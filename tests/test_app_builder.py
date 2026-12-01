@@ -2,9 +2,9 @@ import io, json, sys, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
-from products.app_builder import recon
-from products.app_builder.app import app
-from products.app_builder.generator import generate_wrapper_zip
+from app_builder import recon
+from app_builder.app import app
+from app_builder.generator import generate_wrapper_zip
 
 def test_health_endpoint():
     response=app.test_client().get("/api/health"); assert response.status_code==200; assert response.get_json()["service"]=="c6-universal-app-builder"
